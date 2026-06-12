@@ -47,7 +47,11 @@ public class MatchService {
 
     }
 
-
-
+    public Match getMatchById(Long id) {
+        return matchList.stream()
+                .filter(match -> match.getId().equals(id))
+                .findFirst()
+                .orElse(null);
+    }
 
 }
