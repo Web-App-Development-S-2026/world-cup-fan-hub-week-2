@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Watch Events - World Cup Hub</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+
+<body>
+
+<!-- Navigation -->
+<div th:replace="fragment/navbar :: navbar"></div>
+
+<!-- Main Content -->
+<div class="container">
+
+    <!-- Header Row -->
+    <div class="row mb-4 align-items-center">
+        <div class="col">
+            <h1 class="display-5 fw-bold text-dark">Watch Events</h1>
+            <p class="lead text-muted">See all registered fan watch parties for the 2026 World Cup.</p>
+        </div>
+        <div class="col-auto">
+            <a th:href="@{/create-event}" class="btn btn-success fw-bold px-4">+ Create Event</a>
+        </div>
+    </div>
+
+    <!-- Event List -->
+    <div class="row" th:unless="${#lists.isEmpty(events)}">
+
+        <div class="col-12" th:each="event : ${events}">
+            <div class="card match-card p-3 mb-3">
+
+                <div class="row align-items-center text-center text-md-start">
+
+                    <!-- Date & Time -->
+                    <div class="col-md-3 mb-3 mb-md-0">
+                        <div class="fw-bold match-time"
+                             th:text="'📅 ' + ${#temporals.format(event.eventTime, 'dd/MM/yyyy HH:mm')}">
+                            📅 2026-06-15 18:00
+                        </div>
+                        <span class="badge bg-primary mt-1">WATCH PARTY</span>
+                    </div>
+
+                    <!-- Event Details -->
+                    <div class="col-md-5 mb-3 mb-md-0">
+                        <h5 class="fw-bold mb-1" th:text="${event.title}">Event Title</h5>
+                        <p class="text-muted mb-1" th:text="'📍 ' + ${event.venue}">📍 Venue</p>
+                        <p class="text-muted mb-0" th:text="'👥 Capacity: ' + ${event.capacity}">👥 Capacity</p>
+                    </div>
+
+                    <!-- Match Info -->
+                    <div class="col-md-4 d-flex justify-content-center justify-content-md-end align-items-center gap-3">
+
+                        <!-- Home Team -->
+                        <div class="d-flex align-items-center gap-2">
+                            <img th:src="${event.match.homeTeam.flagUrl}"
+                                 th:alt="${event.match.homeTeam.name}"
+                                 class="team-flag">
+                            <h5 class="mb-0 fw-bold" th:text="${event.match.homeTeam.name}">USA</h5>
+                        </div>
+
+                        <span class="text-danger fw-bold fs-5">VS</span>
+
+                        <!-- Away Team -->
+                        <div class="d-flex align-items-center gap-2">
+                            <img th:src="${event.match.awayTeam.flagUrl}"
+                                 th:alt="${event.match.awayTeam.name}"
+                                 class="team-flag">
+                            <h5 class="mb-0 fw-bold" th:text="${event.match.awayTeam.name}">Canada</h5>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Empty State -->
+    <div class="text-center mt-5" th:if="${#lists.isEmpty(events)}">
+        <h4 class="text-muted">No watch events have been created yet.</h4>
+        <a th:href="@{/create-event}" class="btn btn-success fw-bold mt-3 px-4">+ Create Your First Event</a>
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

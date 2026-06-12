@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Watch Event - World Cup Hub</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+
+<body>
+
+<!-- Navigation -->
+<div th:replace="fragment/navbar :: navbar"></div>
+
+<!-- Main Content -->
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+
+            <div class="form-card">
+                <h2 class="fw-bold text-dark mb-4 text-center">Create a Watch Event</h2>
+
+                <form th:action="@{/create-event}" th:object="${watchEvent}" method="POST" novalidate>
+
+                    <!-- Event Title -->
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Event Title</label>
+                        <input type="text" class="form-control" th:field="*{title}" required>
+                        <div class="invalid-feedback">Event title is required.</div>
+                    </div>
+
+                    <!-- Venue -->
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Venue</label>
+                        <input type="text" class="form-control" th:field="*{venue}" required>
+                        <div class="invalid-feedback">Venue is required.</div>
+                    </div>
+
+                    <!-- Event Time -->
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Event Date & Time</label>
+                        <input type="datetime-local" class="form-control" th:field="*{eventTime}" required>
+                        <div class="invalid-feedback">Please select a valid date and time.</div>
+                    </div>
+
+                    <!-- Capacity -->
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Capacity</label>
+                        <input type="number" class="form-control" th:field="*{capacity}" required>
+                        <div class="invalid-feedback">Capacity is required.</div>
+                    </div>
+
+                    <!-- Match Dropdown -->
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Match</label>
+                        <select class="form-select" name="matchId" required>
+                            <option value="">-- Select a Match --</option>
+
+                            <option th:each="m : ${matches}"
+                                    th:value="${m.id}"
+                                    th:text="${m.homeTeam.name} + ' vs ' + ${m.awayTeam.name}">
+                            </option>
+                        </select>
+                        <div class="invalid-feedback">Please select a match.</div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="btn btn-submit w-100 py-2">Create Event</button>
+
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
