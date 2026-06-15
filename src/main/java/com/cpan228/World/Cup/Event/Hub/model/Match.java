@@ -22,5 +22,8 @@ public class Match {
     private int awayScore;
 
 
-
+    @Override
+    public String toString() {
+        return String.format("%s - %s", homeTeam.getName(), awayTeam.getName());
+    }
 }
