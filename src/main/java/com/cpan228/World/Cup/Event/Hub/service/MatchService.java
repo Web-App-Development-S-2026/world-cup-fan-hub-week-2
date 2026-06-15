@@ -3,6 +3,8 @@ package com.cpan228.World.Cup.Event.Hub.service;
 
 import com.cpan228.World.Cup.Event.Hub.model.Match;
 import java.time.LocalDateTime;
+
+import com.cpan228.World.Cup.Event.Hub.model.Team;
 import lombok.Getter;
 import org.springframework.stereotype.Service;
 
@@ -47,7 +49,18 @@ public class MatchService {
 
     }
 
+    public Match getMatchById(Long id) {
+        if (id == null) {
+            return null;
+        }
 
+        for (Match match : matchList) {
+            if (match.getId().equals(id)) {
+                return match;
+            }
+        }
 
+        return null;
+    }
 
 }
