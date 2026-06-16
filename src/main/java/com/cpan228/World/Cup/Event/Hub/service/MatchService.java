@@ -1,6 +1,5 @@
 package com.cpan228.World.Cup.Event.Hub.service;
 
-
 import com.cpan228.World.Cup.Event.Hub.model.Match;
 import java.time.LocalDateTime;
 import lombok.Getter;
@@ -37,17 +36,25 @@ public class MatchService {
         addMatch(match3);
     }
 
-    public void addMatch(Match match){
+    public void addMatch(Match match) {
 
         match.setId(matchId++);
-        if(match.getStatus() == null || match.getStatus().isEmpty())
+        if (match.getStatus() == null || match.getStatus().isEmpty())
             match.setStatus("SCHEDULED");
 
         matchList.add(match);
 
     }
 
+    public Match getMatchById(Long id) {
 
+        for (Match match : matchList) {
+            if (match.getId().equals(id)) {
+                return match;
+            }
+        }
 
+        return null;
+    }
 
 }

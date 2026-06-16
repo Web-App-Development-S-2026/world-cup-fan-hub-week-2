@@ -61,7 +61,7 @@ body {
     display: inline-block;
 }
 
-/* Create Match Page Specific */
+/* Create Match (and create Event) Page Specific */
 .form-card {
     border-radius: 12px;
     box-shadow: 0 4px 15px rgba(0,0,0,0.08);
@@ -113,4 +113,9 @@ body {
 
 .match-status {
     font-weight: bold;
+}
+
+/* Events List Page Specifics */
+.table tbody tr:hover {
+    background-color: rgba(15, 43, 29, 0.05);
 }
