@@ -114,3 +114,178 @@ body {
 .match-status {
     font-weight: bold;
 }
+/* ==========================================
+   1. Global Setup & Clean Background
+   ========================================== */
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+   margin: 0;
+   background-color: #f4f7f6;
+   color: #102a43;
+}
+
+/* ==========================================
+   2. Centered Elegant Content Card Box
+   ========================================== */
+.center-wrapper {
+    width: 100%;
+    max-width: 800px;
+    margin: 40px auto;
+}
+
+.content-box {
+    background-color: #ffffff; /* Crisp white card */
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(16, 42, 67, 0.08); /* Soft subtle shadow */
+    border-top: 6px solid #e1b12c; /* FIFA Gold accent bar */
+    box-sizing: border-box;
+}
+
+/* ==========================================
+   3. Typography
+   ========================================== */
+h1 {
+    color: #0984e3; /* Vibrant FIFA Blue */
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-top: 0;
+    margin-bottom: 30px;
+    text-align: center;
+    letter-spacing: -0.5px;
+}
+
+h3 {
+    color: #487eb0;
+    text-align: center;
+}
+
+/* ==========================================
+   4. Structured Luxury Form Fields
+   ========================================== */
+.form-group {
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: #243b53;
+}
+
+.form-input, .form-select {
+    width: 100%;
+    padding: 14px 18px;
+    background-color: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    font-size: 1rem;
+    color: #102a43;
+    font-family: inherit;
+    transition: all 0.2s ease;
+    box-sizing: border-box;
+}
+
+.form-input:focus, .form-select:focus {
+    background-color: #ffffff;
+    border-color: #0984e3; /* Shifts to FIFA Blue on focus */
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(9, 132, 227, 0.15);
+}
+
+/* ==========================================
+   5. High-Impact Action Button
+   ========================================== */
+.btn-submit {
+    width: 100%;
+    padding: 16px;
+    background-color: #4cd137; /* Pitch Green accent button */
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+    margin-top: 10px;
+}
+
+.btn-submit:hover {
+    background-color: #44bd32; /* Darker pitch green on hover */
+}
+
+.btn-submit:active {
+    transform: scale(0.98);
+}
+
+/* ==========================================
+   6. Structured Data Grid
+   ========================================== */
+.events-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+.events-table th, .events-table td {
+    padding: 16px;
+    text-align: left;
+}
+
+.events-table th {
+    background-color: #f1f5f9;
+    color: #487eb0;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+.events-table td {
+    border-bottom: 1px solid #e2e8f0;
+    color: #334e68;
+    font-size: 1rem;
+}
+
+.events-table tr:hover td {
+    background-color: #f8fafc; /* Subtle highlighting on row hover */
+}
+
+/* Styled Matchup Label */
+.badge-match {
+    background-color: rgba(9, 132, 227, 0.08);
+    color: #0984e3;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    border: 1px solid rgba(9, 132, 227, 0.15);
+}
+
+.text-link {
+    color: #0984e3;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.text-link:hover {
+    text-decoration: underline;
+}
+
+.matchup-display {
+    text-align: center;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.vs-text {
+    color: #0984e3;
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin: 4px 0;
+    text-transform: uppercase;
+}
+
