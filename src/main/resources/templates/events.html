@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Watch Events</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+
+<body class="bg-light">
+
+<div th:replace="fragment/navbar :: navbar"></div>
+
+<div class="container mt-5">
+    <h1 class="fw-bold">Registered Watch Events</h1>
+    <p class="text-muted">View all fan-created World Cup watch events.</p>
+
+    <div class="card shadow-sm mt-4">
+        <div class="card-body">
+            <table class="table table-hover align-middle">
+                <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Venue</th>
+                    <th>Date & Time</th>
+                    <th>Capacity</th>
+                    <th>Match</th>
+                </tr>
+                </thead>
+
+                <tbody>
+                <tr th:each="event : ${events}">
+                    <td th:text="${event.title}"></td>
+                    <td th:text="${event.venue}"></td>
+                    <td th:text="${event.eventTime}"></td>
+                    <td th:text="${event.capacity}"></td>
+                    <td th:text="${event.match.homeTeam.name + ' vs ' + event.match.awayTeam.name}"></td>
+                </tr>
+                </tbody>
+            </table>
+
+            <p class="text-muted" th:if="${#lists.isEmpty(events)}">
+                No watch events have been created yet.
+            </p>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

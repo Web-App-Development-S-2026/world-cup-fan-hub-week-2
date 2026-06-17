@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Create Watch Event</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+
+<body class="bg-light">
+
+<div th:replace="fragment/navbar :: navbar"></div>
+
+<div class="container mt-5">
+    <h1 class="fw-bold">Create Watch Event</h1>
+    <p class="text-muted">Register a fan watch event for an upcoming World Cup match.</p>
+
+    <div class="card shadow-sm mt-4">
+        <div class="card-body">
+            <form th:action="@{/create-event}" th:object="${watchEvent}" method="post">
+
+                <div class="mb-3">
+                    <label class="form-label">Title</label>
+                    <input type="text" class="form-control" th:field="*{title}">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Venue</label>
+                    <input type="text" class="form-control" th:field="*{venue}">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Date & Time</label>
+                    <input type="datetime-local" class="form-control" th:field="*{eventTime}">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Capacity</label>
+                    <input type="number" class="form-control" th:field="*{capacity}">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Select Match</label>
+                    <select class="form-select" name="matchId">
+                        <option th:each="match : ${matches}"
+                                th:value="${match.id}"
+                                th:text="${match.homeTeam.name + ' vs ' + match.awayTeam.name}">
+                        </option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-success">Create Event</button>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
