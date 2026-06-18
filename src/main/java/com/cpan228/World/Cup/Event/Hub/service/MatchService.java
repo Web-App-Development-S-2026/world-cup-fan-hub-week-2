@@ -47,6 +47,15 @@ public class MatchService {
 
     }
 
+    public Match getMatchById(Long id) {
+        for (Match match : matchList) {
+            if (match.getId().equals(id)) {
+                return match;
+            }
+        }
+        return null;
+    }
+
 
 
 
