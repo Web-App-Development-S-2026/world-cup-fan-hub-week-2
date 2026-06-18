@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Watch Event - World Cup Hub</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+<div th:replace="fragment/navbar :: navbar"></div>
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-9 col-lg-8">
+            <div class="form-card">
+                <h2 class="fw-bold text-dark mb-4 text-center">Create Watch Event</h2>
+                <form th:action="@{/create-event}" th:object="${watchEvent}" method="POST" novalidate>
+                    <div class="mb-3">
+                        <label for="title" class="form-label fw-bold">Event Title</label>
+                        <input type="text" id="title" class="form-control" th:field="*{title}" placeholder="Downtown opening match watch party" required>
+                        <div class="invalid-feedback">
+                            Event title is required.
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="venue" class="form-label fw-bold">Venue</label>
+                        <input type="text" id="venue" class="form-control" th:field="*{venue}" placeholder="Maple Leaf Sports Bar" required>
+                        <div class="invalid-feedback">
+                            Venue is required.
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="eventTime" class="form-label fw-bold">Event Date &amp; Time</label>
+                        <input type="datetime-local" id="eventTime" class="form-control" th:field="*{eventTime}" required>
+                        <div class="invalid-feedback">
+                            Event date and time are required.
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="capacity" class="form-label fw-bold">Capacity</label>
+                        <input type="number" id="capacity" class="form-control" th:field="*{capacity}" min="1" placeholder="75" required>
+                        <div class="invalid-feedback">
+                            Capacity is required.
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="match" class="form-label fw-bold">Match</label>
+                        <select th:field="*{match.id}" id="match" class="form-select" required>
+                            <option value="">-- Select Match --</option>
+                            <option th:each="match : ${matches}"
+                                    th:value="${match.id}"
+                                    th:text="|${match.homeTeam.name} vs ${match.awayTeam.name} - ${#temporals.format(match.matchTime, 'dd/MM/yyyy HH:mm')}|">
+                                USA vs Canada - 11/06/2026 18:00
+                            </option>
+                        </select>
+                        <div class="invalid-feedback">
+                            Select the match for this watch event.
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-submit w-100 py-2">Create Event</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

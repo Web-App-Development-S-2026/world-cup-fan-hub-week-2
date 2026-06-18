@@ -114,3 +114,18 @@ body {
 .match-status {
     font-weight: bold;
 }
+
+/* Watch Event Pages */
+.event-list-card {
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    background: #fff;
+    overflow: hidden;
+    border-left: 5px solid #0F2B1D;
+}
+
+.event-table-head th {
+    background-color: #0F2B1D;
+    color: #FFD700;
+    border-bottom: 0;
+}
