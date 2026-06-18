@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Watch Events</title>
+    <meta charset="UTF-8">
+</head>
+<body>
+
+<h1>Watch Events</h1>
+
+<table border="1">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Venue</th>
+            <th>Event Time</th>
+            <th>Capacity</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr th:each="event : ${watchEvents}">
+            <td th:text="${event.title}"></td>
+            <td th:text="${event.venue}"></td>
+            <td th:text="${event.eventTime}"></td>
+            <td th:text="${event.capacity}"></td>
+        </tr>
+    </tbody>
+</table>
+
+<br>
+
+<a th:href="@{/create-event}">Create Another Event</a>
+
+</body>
+</html>
