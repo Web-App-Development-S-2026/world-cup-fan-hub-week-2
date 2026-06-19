@@ -49,5 +49,14 @@ public class MatchService {
 
 
 
+public List<Match> getAllMatches() {
+    return matchList;
+}
 
+public Match getMatchById(Long id) {
+    return matchList.stream()
+            .filter(match -> match.getId().equals(id))
+            .findFirst()
+            .orElse(null);
+}
 }
