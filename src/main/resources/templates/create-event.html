@@ -1,0 +1,51 @@
+<form th:action="@{/create-event}"
+      th:object="${watchEvent}"
+      method="post">
+
+    <div class="mb-3">
+        <label>Title</label>
+        <input class="form-control"
+               th:field="*{title}">
+    </div>
+
+    <div class="mb-3">
+        <label>Venue</label>
+        <input class="form-control"
+               th:field="*{venue}">
+    </div>
+
+    <div class="mb-3">
+        <label>Event Time</label>
+        <input type="datetime-local"
+               class="form-control"
+               th:field="*{eventTime}">
+    </div>
+
+    <div class="mb-3">
+        <label>Capacity</label>
+        <input type="number"
+               class="form-control"
+               th:field="*{capacity}">
+    </div>
+
+    <div class="mb-3">
+        <label>Match</label>
+
+        <select class="form-select"
+                name="matchId">
+
+            <option
+                    th:each="match : ${matches}"
+                    th:value="${match.id}"
+                    th:text="${match.homeTeam.name + ' vs ' + match.awayTeam.name}">
+            </option>
+
+        </select>
+
+    </div>
+
+    <button class="btn btn-success">
+        Create Event
+    </button>
+
+</form>
