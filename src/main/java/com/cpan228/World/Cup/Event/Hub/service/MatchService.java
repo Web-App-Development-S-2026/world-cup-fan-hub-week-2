@@ -1,6 +1,5 @@
 package com.cpan228.World.Cup.Event.Hub.service;
 
-
 import com.cpan228.World.Cup.Event.Hub.model.Match;
 import java.time.LocalDateTime;
 import lombok.Getter;
@@ -14,7 +13,7 @@ import java.util.List;
 public class MatchService {
 
     private List<Match> matchList = new ArrayList<>();
-    private long matchId = 1;
+    private Long matchId = 1L;
 
     public MatchService(TeamService teamService) {
         // Add 3 default opening games of 2026 World Cup
@@ -37,17 +36,23 @@ public class MatchService {
         addMatch(match3);
     }
 
-    public void addMatch(Match match){
+    public void addMatch(Match match) {
 
         match.setId(matchId++);
-        if(match.getStatus() == null || match.getStatus().isEmpty())
+        if (match.getStatus() == null || match.getStatus().isEmpty())
             match.setStatus("SCHEDULED");
 
         matchList.add(match);
-
     }
 
+    public Match getMatchById(Long id) {
 
-
-
+        if (id == null) return null;
+        for (Match match : matchList) {
+            if (match.getId().equals(id)) {
+                return match;
+            }
+        }
+        return null;
+    }
 }

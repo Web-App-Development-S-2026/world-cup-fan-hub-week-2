@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registered Watch Events - World Cup Hub</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS Link -->
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+<!-- Navigation -->
+<div th:replace="fragment/navbar :: navbar"></div>
+
+<!-- Main Content -->
+<div class="container">
+    <div class="row mb-4 align-items-center">
+        <div class="col">
+            <h1 class="display-5 fw-bold text-dark">Registered Watch Events</h1>
+            <p class="lead text-muted">Discover official fan zones and massive public screening parties.</p>
+        </div>
+        <div class="col-auto">
+            <a th:href="@{/create-event}" class="btn btn-success fw-bold px-4">+ Register Event</a>
+        </div>
+    </div>
+
+    <!-- Event List Grid -->
+    <div class="row" th:unless=${#lists.isEmpty(events)}>
+        <!-- Static Demo Event Card -->
+        <div class="col-12" th:each="event : ${events}">
+            <div class="card match-card p-3">
+                <div class="row align-items-center text-center text-md-start">
+                    <!-- Date & Time & Capacity Info -->
+                    <div class="col-md-3 mb-2 mb-md-0">
+                        <div th:text="'📅 ' + ${#temporals.format(event.eventTime, 'dd/MM/yyyy HH:mm')} + ' (2 hours before kickoff)'" class="match-time fw-bold"></div>
+                        <span th:text="'👥 ' + ${#numbers.formatInteger(event.capacity, 1, 'COMMA')} + ' fans max.'" class="match-time fw-bold"></span>
+                    </div>
+                    <!-- Matchup Details -->
+                    <div class="col-md-6 mb-3 mb-md-0 d-flex justify-content-center justify-content-md-start align-items-center gap-3">
+                        <div class="d-flex align-items-center gap-2">
+                            <img th:src="${event.match.homeTeam.flagUrl}" th:alt="${event.match.homeTeam.name}" class="team-flag">
+                            <h5 th:text="${event.match.homeTeam.name}" class="mb-0 fw-bold"></h5>
+                        </div>
+                        <span class="text-danger fw-bold fs-5">VS</span>
+                        <div class="d-flex align-items-center gap-2">
+                            <img th:src="${event.match.awayTeam.flagUrl}" th:alt="${event.match.awayTeam.name}" class="team-flag">
+                            <h5 th:text="${event.match.awayTeam.name}" class="mb-0 fw-bold"></h5>
+                        </div>
+                    </div>
+                    <!-- Title & Venue Info -->
+                    <div class="col-md-3 text-md-end">
+                        <div th:text="${event.title}" class="fs-5 fw-bold text-success"></div>
+                        <span th:text="'📍 ' + ${event.venue}" class="match-time fw-bold"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
