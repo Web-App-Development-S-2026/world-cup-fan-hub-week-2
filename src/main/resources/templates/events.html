@@ -10,11 +10,15 @@
 <div th:replace="~{fragment/navbar :: navbar}"></div>
 
 <div class="container mt-5">
+
     <h1 class="mb-4">Watch Events</h1>
 
-    <a th:href="@{/create-event}" class="btn btn-success mb-3">Create New Event</a>
+    <a th:href="@{/create-event}" class="btn btn-success mb-3">
+        Create New Event
+    </a>
 
     <table class="table table-dark table-bordered table-striped">
+
         <thead>
         <tr>
             <th>Title</th>
@@ -26,15 +30,25 @@
         </thead>
 
         <tbody>
+
         <tr th:each="event : ${events}">
+
             <td th:text="${event.title}"></td>
+
             <td th:text="${event.venue}"></td>
-            <td th:text="${event.eventTime}"></td>
+
+            <td th:text="${#temporals.format(event.eventTime, 'yyyy-MM-dd HH:mm')}"></td>
+
             <td th:text="${event.capacity}"></td>
-            <td th:text="${event.match.homeTeam.name + ' vs ' + event.match.awayTeam.name}"></td>
+
+            <td th:text="${event.match != null ? event.match.homeTeam.name + ' vs ' + event.match.awayTeam.name : 'No Match'}"></td>
+
         </tr>
+
         </tbody>
+
     </table>
+
 </div>
 
 </body>
