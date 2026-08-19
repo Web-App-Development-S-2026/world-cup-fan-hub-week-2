@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Watch Event - World Cup Hub</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="/css/styles.css">
+
+</head>
+
+<body>
+
+<div th:replace="fragment/navbar :: navbar"></div>
+
+
+<!-- Main Content -->
+<div class="container">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-8">
+
+            <div class="form-card">
+
+                <h2 class="fw-bold text-dark mb-4 text-center">
+                    Create a Watch Event
+                </h2>
+
+
+                <form th:action="@{/create-event}"
+                      th:object="${watchEvent}"
+                      method="POST">
+
+
+                    <!-- Event Title -->
+                    <div class="mb-3">
+
+                        <label for="title"
+                               class="form-label fw-bold">
+                            Event Title
+                        </label>
+
+                        <input type="text"
+                               id="title"
+                               class="form-control"
+                               th:field="*{title}"
+                               placeholder="Example: Canada vs USA Watch Party"
+                               required>
+
+                    </div>
+
+
+                    <!-- Venue -->
+                    <div class="mb-3">
+
+                        <label for="venue"
+                               class="form-label fw-bold">
+                            Venue
+                        </label>
+
+                        <input type="text"
+                               id="venue"
+                               class="form-control"
+                               th:field="*{venue}"
+                               placeholder="Example: Humber College North Campus"
+                               required>
+
+                    </div>
+
+
+                    <!-- Event Date and Time -->
+                    <div class="mb-3">
+
+                        <label for="eventTime"
+                               class="form-label fw-bold">
+                            Event Date & Time
+                        </label>
+
+                        <input type="datetime-local"
+                               id="eventTime"
+                               class="form-control"
+                               th:field="*{eventTime}"
+                               required>
+
+                    </div>
+
+
+                    <!-- Capacity -->
+                    <div class="mb-3">
+
+                        <label for="capacity"
+                               class="form-label fw-bold">
+                            Capacity
+                        </label>
+
+                        <input type="number"
+                               id="capacity"
+                               class="form-control"
+                               th:field="*{capacity}"
+                               min="1"
+                               placeholder="Example: 50"
+                               required>
+
+                    </div>
+
+
+                    <!-- Match Dropdown -->
+                    <div class="mb-4">
+
+                        <label for="match"
+                               class="form-label fw-bold">
+                            Match
+                        </label>
+
+                        <select id="match"
+                                class="form-select"
+                                th:field="*{match.id}"
+                                required>
+
+                            <option value="">
+                                -- Select a Match --
+                            </option>
+
+                            <option th:each="match : ${matches}"
+                                    th:value="${match.id}"
+                                    th:text="${match.homeTeam.name
+                                    + ' vs '
+                                    + match.awayTeam.name
+                                    + ' - '
+                                    + #temporals.format(match.matchTime,
+                                    'dd/MM/yyyy HH:mm')}">
+                                Canada vs USA
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- Submit Button -->
+                    <button type="submit"
+                            class="btn btn-submit w-100 py-2">
+
+                        Create Event
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js">
+</script>
+
+</body>
+
+</html>
